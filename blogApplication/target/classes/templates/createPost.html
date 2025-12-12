@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Create Post</title>
+    <style>
+        body {
+            background: #f5f5f5;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .post-container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            width: 500px;
+            box-shadow: 0px 5px 20px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            font-size: 14px;
+            color: #444;
+            font-weight: bold;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .ai-btn {
+            background: #28a745;
+            margin-top: 5px;
+        }
+
+        .ai-btn:hover {
+            background: #1e7e34;
+        }
+
+        .error {
+            color: red;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .success {
+            color: green;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="post-container">
+
+    <h2>Create New Post</h2>
+
+    <!-- Success message -->
+    <p th:if="${success}" class="success" th:text="${success}"></p>
+
+    <!-- Error message -->
+    <p th:if="${error}" class="error" th:text="${error}"></p>
+
+    <form th:action="@{/posts/create}" method="post">
+
+        <div class="input-group">
+            <label>Title</label>
+            <input type="text" name="title" placeholder="Enter post title" required>
+        </div>
+
+        <div class="input-group">
+            <label>Content</label>
+            <textarea id="content" name="content" placeholder="Write your post here..." required></textarea>
+            <button type="button" class="ai-btn" onclick="getAISuggestion()">💡 Get AI Suggestion</button>
+        </div>
+
+        <!-- Optionally display current username -->
+        <div class="input-group" th:if="${#request.remoteUser != null}">
+            <label>Author</label>
+            <input type="text" th:value="${#request.remoteUser}" readonly>
+        </div>
+
+        <button type="submit">Publish Post</button>
+    </form>
+</div>
+
+<script>
+    async function getAISuggestion() {
+        const contentField = document.getElementById('content');
+        const currentText = contentField.value;
+
+        // Simple demo suggestion (replace with actual AI API call)
+        let suggestion = "Here is a suggested continuation for your post...";
+
+        if(currentText.length > 0) {
+            suggestion = currentText + "\n\n" + suggestion;
+        }
+
+        contentField.value = suggestion;
+    }
+</script>
+
+</body>
+</html>
